@@ -1,0 +1,786 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище user132_dbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="DIP_CleanerPayments">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CleanerId" Type="int" Nullable="false" />
+          <Property Name="OrderId" Type="int" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PaymentDate" Type="date" Nullable="false" />
+          <Property Name="Notes" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="DIP_Cleaners">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="RateType" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="RateValue" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="Notes" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="DIP_Clients">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Address" Type="nvarchar" MaxLength="200" />
+          <Property Name="Notes" Type="nvarchar" MaxLength="500" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DIP_Orders">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ClientId" Type="int" Nullable="false" />
+          <Property Name="OrderDate" Type="date" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ManagerId" Type="int" Nullable="false" />
+          <Property Name="CleanerId" Type="int" />
+          <Property Name="Notes" Type="nvarchar" MaxLength="500" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+          <Property Name="OrderTime" Type="time" Precision="7" />
+        </EntityType>
+        <EntityType Name="DIP_OrderServices">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderId" Type="int" Nullable="false" />
+          <Property Name="ServiceId" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="PriceAtMoment" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DIP_OrderStatusHistory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderId" Type="int" Nullable="false" />
+          <Property Name="OldStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="NewStatus" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ChangedByUserId" Type="int" Nullable="false" />
+          <Property Name="ChangedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="DIP_Roles">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="DIP_Services">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Category" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="DurationMinutes" Type="int" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DIP_UserLoginLogs">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="LoginTime" Type="datetime" />
+          <Property Name="IPAddress" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="DIP_Users">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RoleId" Type="int" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__DIP_Clean__Clean__2FBA0BF1">
+          <End Role="DIP_Cleaners" Type="Self.DIP_Cleaners" Multiplicity="1" />
+          <End Role="DIP_CleanerPayments" Type="Self.DIP_CleanerPayments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Cleaners">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_CleanerPayments">
+              <PropertyRef Name="CleanerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Clean__Order__30AE302A">
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="1" />
+          <End Role="DIP_CleanerPayments" Type="Self.DIP_CleanerPayments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Orders">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_CleanerPayments">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Chang__3D14070F">
+          <End Role="DIP_Users" Type="Self.DIP_Users" Multiplicity="1" />
+          <End Role="DIP_OrderStatusHistory" Type="Self.DIP_OrderStatusHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Users">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_OrderStatusHistory">
+              <PropertyRef Name="ChangedByUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Clean__24485945">
+          <End Role="DIP_Cleaners" Type="Self.DIP_Cleaners" Multiplicity="0..1" />
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Cleaners">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_Orders">
+              <PropertyRef Name="CleanerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Clien__226010D3">
+          <End Role="DIP_Clients" Type="Self.DIP_Clients" Multiplicity="1" />
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Clients">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_Orders">
+              <PropertyRef Name="ClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Manag__2354350C">
+          <End Role="DIP_Users" Type="Self.DIP_Users" Multiplicity="1" />
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Users">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_Orders">
+              <PropertyRef Name="ManagerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Order__2A01329B">
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DIP_OrderServices" Type="Self.DIP_OrderServices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Orders">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_OrderServices">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Order__3C1FE2D6">
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="1" />
+          <End Role="DIP_OrderStatusHistory" Type="Self.DIP_OrderStatusHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Orders">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_OrderStatusHistory">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Servi__2AF556D4">
+          <End Role="DIP_Services" Type="Self.DIP_Services" Multiplicity="1" />
+          <End Role="DIP_OrderServices" Type="Self.DIP_OrderServices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Services">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_OrderServices">
+              <PropertyRef Name="ServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_UserL__UserI__3FF073BA">
+          <End Role="DIP_Users" Type="Self.DIP_Users" Multiplicity="1" />
+          <End Role="DIP_UserLoginLogs" Type="Self.DIP_UserLoginLogs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Users">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_UserLoginLogs">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Users__RoleI__10416098">
+          <End Role="DIP_Roles" Type="Self.DIP_Roles" Multiplicity="1" />
+          <End Role="DIP_Users" Type="Self.DIP_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Roles">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_Users">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user132_dbModelContainer">
+          <EntitySet Name="DIP_CleanerPayments" EntityType="Self.DIP_CleanerPayments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIP_Cleaners" EntityType="Self.DIP_Cleaners" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIP_Clients" EntityType="Self.DIP_Clients" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIP_Orders" EntityType="Self.DIP_Orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIP_OrderServices" EntityType="Self.DIP_OrderServices" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIP_OrderStatusHistory" EntityType="Self.DIP_OrderStatusHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIP_Roles" EntityType="Self.DIP_Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIP_Services" EntityType="Self.DIP_Services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIP_UserLoginLogs" EntityType="Self.DIP_UserLoginLogs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DIP_Users" EntityType="Self.DIP_Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__DIP_Clean__Clean__2FBA0BF1" Association="Self.FK__DIP_Clean__Clean__2FBA0BF1">
+            <End Role="DIP_Cleaners" EntitySet="DIP_Cleaners" />
+            <End Role="DIP_CleanerPayments" EntitySet="DIP_CleanerPayments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Clean__Order__30AE302A" Association="Self.FK__DIP_Clean__Order__30AE302A">
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+            <End Role="DIP_CleanerPayments" EntitySet="DIP_CleanerPayments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Chang__3D14070F" Association="Self.FK__DIP_Order__Chang__3D14070F">
+            <End Role="DIP_Users" EntitySet="DIP_Users" />
+            <End Role="DIP_OrderStatusHistory" EntitySet="DIP_OrderStatusHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Clean__24485945" Association="Self.FK__DIP_Order__Clean__24485945">
+            <End Role="DIP_Cleaners" EntitySet="DIP_Cleaners" />
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Clien__226010D3" Association="Self.FK__DIP_Order__Clien__226010D3">
+            <End Role="DIP_Clients" EntitySet="DIP_Clients" />
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Manag__2354350C" Association="Self.FK__DIP_Order__Manag__2354350C">
+            <End Role="DIP_Users" EntitySet="DIP_Users" />
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Order__2A01329B" Association="Self.FK__DIP_Order__Order__2A01329B">
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+            <End Role="DIP_OrderServices" EntitySet="DIP_OrderServices" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Order__3C1FE2D6" Association="Self.FK__DIP_Order__Order__3C1FE2D6">
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+            <End Role="DIP_OrderStatusHistory" EntitySet="DIP_OrderStatusHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Servi__2AF556D4" Association="Self.FK__DIP_Order__Servi__2AF556D4">
+            <End Role="DIP_Services" EntitySet="DIP_Services" />
+            <End Role="DIP_OrderServices" EntitySet="DIP_OrderServices" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_UserL__UserI__3FF073BA" Association="Self.FK__DIP_UserL__UserI__3FF073BA">
+            <End Role="DIP_Users" EntitySet="DIP_Users" />
+            <End Role="DIP_UserLoginLogs" EntitySet="DIP_UserLoginLogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Users__RoleI__10416098" Association="Self.FK__DIP_Users__RoleI__10416098">
+            <End Role="DIP_Roles" EntitySet="DIP_Roles" />
+            <End Role="DIP_Users" EntitySet="DIP_Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user132_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="DIP_CleanerPayments">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CleanerId" Type="Int32" Nullable="false" />
+          <Property Name="OrderId" Type="Int32" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="PaymentDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DIP_Cleaners" Relationship="Self.FK__DIP_Clean__Clean__2FBA0BF1" FromRole="DIP_CleanerPayments" ToRole="DIP_Cleaners" />
+          <NavigationProperty Name="DIP_Orders" Relationship="Self.FK__DIP_Clean__Order__30AE302A" FromRole="DIP_CleanerPayments" ToRole="DIP_Orders" />
+        </EntityType>
+        <EntityType Name="DIP_Cleaners">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RateType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RateValue" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="Notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DIP_CleanerPayments" Relationship="Self.FK__DIP_Clean__Clean__2FBA0BF1" FromRole="DIP_Cleaners" ToRole="DIP_CleanerPayments" />
+          <NavigationProperty Name="DIP_Orders" Relationship="Self.FK__DIP_Order__Clean__24485945" FromRole="DIP_Cleaners" ToRole="DIP_Orders" />
+        </EntityType>
+        <EntityType Name="DIP_Clients">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="DIP_Orders" Relationship="Self.FK__DIP_Order__Clien__226010D3" FromRole="DIP_Clients" ToRole="DIP_Orders" />
+        </EntityType>
+        <EntityType Name="DIP_Orders">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ClientId" Type="Int32" Nullable="false" />
+          <Property Name="OrderDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ManagerId" Type="Int32" Nullable="false" />
+          <Property Name="CleanerId" Type="Int32" />
+          <Property Name="Notes" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="DIP_CleanerPayments" Relationship="Self.FK__DIP_Clean__Order__30AE302A" FromRole="DIP_Orders" ToRole="DIP_CleanerPayments" />
+          <NavigationProperty Name="DIP_Cleaners" Relationship="Self.FK__DIP_Order__Clean__24485945" FromRole="DIP_Orders" ToRole="DIP_Cleaners" />
+          <NavigationProperty Name="DIP_Clients" Relationship="Self.FK__DIP_Order__Clien__226010D3" FromRole="DIP_Orders" ToRole="DIP_Clients" />
+          <NavigationProperty Name="DIP_Users" Relationship="Self.FK__DIP_Order__Manag__2354350C" FromRole="DIP_Orders" ToRole="DIP_Users" />
+          <NavigationProperty Name="DIP_OrderServices" Relationship="Self.FK__DIP_Order__Order__2A01329B" FromRole="DIP_Orders" ToRole="DIP_OrderServices" />
+          <NavigationProperty Name="DIP_OrderStatusHistory" Relationship="Self.FK__DIP_Order__Order__3C1FE2D6" FromRole="DIP_Orders" ToRole="DIP_OrderStatusHistory" />
+          <Property Name="OrderTime" Type="Time" Precision="7" />
+        </EntityType>
+        <EntityType Name="DIP_OrderServices">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderId" Type="Int32" Nullable="false" />
+          <Property Name="ServiceId" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="PriceAtMoment" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="DIP_Orders" Relationship="Self.FK__DIP_Order__Order__2A01329B" FromRole="DIP_OrderServices" ToRole="DIP_Orders" />
+          <NavigationProperty Name="DIP_Services" Relationship="Self.FK__DIP_Order__Servi__2AF556D4" FromRole="DIP_OrderServices" ToRole="DIP_Services" />
+        </EntityType>
+        <EntityType Name="DIP_OrderStatusHistory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderId" Type="Int32" Nullable="false" />
+          <Property Name="OldStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="NewStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ChangedByUserId" Type="Int32" Nullable="false" />
+          <Property Name="ChangedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="DIP_Orders" Relationship="Self.FK__DIP_Order__Order__3C1FE2D6" FromRole="DIP_OrderStatusHistory" ToRole="DIP_Orders" />
+          <NavigationProperty Name="DIP_Users" Relationship="Self.FK__DIP_Order__Chang__3D14070F" FromRole="DIP_OrderStatusHistory" ToRole="DIP_Users" />
+        </EntityType>
+        <EntityType Name="DIP_Roles">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DIP_Users" Relationship="Self.FK__DIP_Users__RoleI__10416098" FromRole="DIP_Roles" ToRole="DIP_Users" />
+        </EntityType>
+        <EntityType Name="DIP_Services">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="DurationMinutes" Type="Int32" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="DIP_OrderServices" Relationship="Self.FK__DIP_Order__Servi__2AF556D4" FromRole="DIP_Services" ToRole="DIP_OrderServices" />
+        </EntityType>
+        <EntityType Name="DIP_UserLoginLogs">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="LoginTime" Type="DateTime" Precision="3" />
+          <Property Name="IPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DIP_Users" Relationship="Self.FK__DIP_UserL__UserI__3FF073BA" FromRole="DIP_UserLoginLogs" ToRole="DIP_Users" />
+        </EntityType>
+        <EntityType Name="DIP_Users">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RoleId" Type="Int32" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="DIP_Orders" Relationship="Self.FK__DIP_Order__Manag__2354350C" FromRole="DIP_Users" ToRole="DIP_Orders" />
+          <NavigationProperty Name="DIP_OrderStatusHistory" Relationship="Self.FK__DIP_Order__Chang__3D14070F" FromRole="DIP_Users" ToRole="DIP_OrderStatusHistory" />
+          <NavigationProperty Name="DIP_Roles" Relationship="Self.FK__DIP_Users__RoleI__10416098" FromRole="DIP_Users" ToRole="DIP_Roles" />
+          <NavigationProperty Name="DIP_UserLoginLogs" Relationship="Self.FK__DIP_UserL__UserI__3FF073BA" FromRole="DIP_Users" ToRole="DIP_UserLoginLogs" />
+        </EntityType>
+        <Association Name="FK__DIP_Clean__Clean__2FBA0BF1">
+          <End Role="DIP_Cleaners" Type="Self.DIP_Cleaners" Multiplicity="1" />
+          <End Role="DIP_CleanerPayments" Type="Self.DIP_CleanerPayments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Cleaners">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_CleanerPayments">
+              <PropertyRef Name="CleanerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Clean__Order__30AE302A">
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="1" />
+          <End Role="DIP_CleanerPayments" Type="Self.DIP_CleanerPayments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Orders">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_CleanerPayments">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Clean__24485945">
+          <End Role="DIP_Cleaners" Type="Self.DIP_Cleaners" Multiplicity="0..1" />
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Cleaners">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_Orders">
+              <PropertyRef Name="CleanerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Clien__226010D3">
+          <End Role="DIP_Clients" Type="Self.DIP_Clients" Multiplicity="1" />
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Clients">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_Orders">
+              <PropertyRef Name="ClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Manag__2354350C">
+          <End Role="DIP_Users" Type="Self.DIP_Users" Multiplicity="1" />
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Users">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_Orders">
+              <PropertyRef Name="ManagerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Order__2A01329B">
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DIP_OrderServices" Type="Self.DIP_OrderServices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Orders">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_OrderServices">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Order__3C1FE2D6">
+          <End Role="DIP_Orders" Type="Self.DIP_Orders" Multiplicity="1" />
+          <End Role="DIP_OrderStatusHistory" Type="Self.DIP_OrderStatusHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Orders">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_OrderStatusHistory">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Servi__2AF556D4">
+          <End Role="DIP_Services" Type="Self.DIP_Services" Multiplicity="1" />
+          <End Role="DIP_OrderServices" Type="Self.DIP_OrderServices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Services">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_OrderServices">
+              <PropertyRef Name="ServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Order__Chang__3D14070F">
+          <End Role="DIP_Users" Type="Self.DIP_Users" Multiplicity="1" />
+          <End Role="DIP_OrderStatusHistory" Type="Self.DIP_OrderStatusHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Users">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_OrderStatusHistory">
+              <PropertyRef Name="ChangedByUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_Users__RoleI__10416098">
+          <End Role="DIP_Roles" Type="Self.DIP_Roles" Multiplicity="1" />
+          <End Role="DIP_Users" Type="Self.DIP_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Roles">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_Users">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DIP_UserL__UserI__3FF073BA">
+          <End Role="DIP_Users" Type="Self.DIP_Users" Multiplicity="1" />
+          <End Role="DIP_UserLoginLogs" Type="Self.DIP_UserLoginLogs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIP_Users">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="DIP_UserLoginLogs">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user132_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="DIP_CleanerPayments" EntityType="Self.DIP_CleanerPayments" />
+          <EntitySet Name="DIP_Cleaners" EntityType="Self.DIP_Cleaners" />
+          <EntitySet Name="DIP_Clients" EntityType="Self.DIP_Clients" />
+          <EntitySet Name="DIP_Orders" EntityType="Self.DIP_Orders" />
+          <EntitySet Name="DIP_OrderServices" EntityType="Self.DIP_OrderServices" />
+          <EntitySet Name="DIP_OrderStatusHistory" EntityType="Self.DIP_OrderStatusHistory" />
+          <EntitySet Name="DIP_Roles" EntityType="Self.DIP_Roles" />
+          <EntitySet Name="DIP_Services" EntityType="Self.DIP_Services" />
+          <EntitySet Name="DIP_UserLoginLogs" EntityType="Self.DIP_UserLoginLogs" />
+          <EntitySet Name="DIP_Users" EntityType="Self.DIP_Users" />
+          <AssociationSet Name="FK__DIP_Clean__Clean__2FBA0BF1" Association="Self.FK__DIP_Clean__Clean__2FBA0BF1">
+            <End Role="DIP_Cleaners" EntitySet="DIP_Cleaners" />
+            <End Role="DIP_CleanerPayments" EntitySet="DIP_CleanerPayments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Clean__Order__30AE302A" Association="Self.FK__DIP_Clean__Order__30AE302A">
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+            <End Role="DIP_CleanerPayments" EntitySet="DIP_CleanerPayments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Clean__24485945" Association="Self.FK__DIP_Order__Clean__24485945">
+            <End Role="DIP_Cleaners" EntitySet="DIP_Cleaners" />
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Clien__226010D3" Association="Self.FK__DIP_Order__Clien__226010D3">
+            <End Role="DIP_Clients" EntitySet="DIP_Clients" />
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Manag__2354350C" Association="Self.FK__DIP_Order__Manag__2354350C">
+            <End Role="DIP_Users" EntitySet="DIP_Users" />
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Order__2A01329B" Association="Self.FK__DIP_Order__Order__2A01329B">
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+            <End Role="DIP_OrderServices" EntitySet="DIP_OrderServices" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Order__3C1FE2D6" Association="Self.FK__DIP_Order__Order__3C1FE2D6">
+            <End Role="DIP_Orders" EntitySet="DIP_Orders" />
+            <End Role="DIP_OrderStatusHistory" EntitySet="DIP_OrderStatusHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Servi__2AF556D4" Association="Self.FK__DIP_Order__Servi__2AF556D4">
+            <End Role="DIP_Services" EntitySet="DIP_Services" />
+            <End Role="DIP_OrderServices" EntitySet="DIP_OrderServices" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Order__Chang__3D14070F" Association="Self.FK__DIP_Order__Chang__3D14070F">
+            <End Role="DIP_Users" EntitySet="DIP_Users" />
+            <End Role="DIP_OrderStatusHistory" EntitySet="DIP_OrderStatusHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_Users__RoleI__10416098" Association="Self.FK__DIP_Users__RoleI__10416098">
+            <End Role="DIP_Roles" EntitySet="DIP_Roles" />
+            <End Role="DIP_Users" EntitySet="DIP_Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DIP_UserL__UserI__3FF073BA" Association="Self.FK__DIP_UserL__UserI__3FF073BA">
+            <End Role="DIP_Users" EntitySet="DIP_Users" />
+            <End Role="DIP_UserLoginLogs" EntitySet="DIP_UserLoginLogs" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user132_dbModelContainer" CdmEntityContainer="user132_dbEntities">
+          <EntitySetMapping Name="DIP_CleanerPayments">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_CleanerPayments">
+              <MappingFragment StoreEntitySet="DIP_CleanerPayments">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CleanerId" ColumnName="CleanerId" />
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIP_Cleaners">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_Cleaners">
+              <MappingFragment StoreEntitySet="DIP_Cleaners">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="RateType" ColumnName="RateType" />
+                <ScalarProperty Name="RateValue" ColumnName="RateValue" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIP_Clients">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_Clients">
+              <MappingFragment StoreEntitySet="DIP_Clients">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIP_Orders">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_Orders">
+              <MappingFragment StoreEntitySet="DIP_Orders">
+                <ScalarProperty Name="OrderTime" ColumnName="OrderTime" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ManagerId" ColumnName="ManagerId" />
+                <ScalarProperty Name="CleanerId" ColumnName="CleanerId" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIP_OrderServices">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_OrderServices">
+              <MappingFragment StoreEntitySet="DIP_OrderServices">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="ServiceId" ColumnName="ServiceId" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="PriceAtMoment" ColumnName="PriceAtMoment" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIP_OrderStatusHistory">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_OrderStatusHistory">
+              <MappingFragment StoreEntitySet="DIP_OrderStatusHistory">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="OldStatus" ColumnName="OldStatus" />
+                <ScalarProperty Name="NewStatus" ColumnName="NewStatus" />
+                <ScalarProperty Name="ChangedByUserId" ColumnName="ChangedByUserId" />
+                <ScalarProperty Name="ChangedAt" ColumnName="ChangedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIP_Roles">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_Roles">
+              <MappingFragment StoreEntitySet="DIP_Roles">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIP_Services">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_Services">
+              <MappingFragment StoreEntitySet="DIP_Services">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="DurationMinutes" ColumnName="DurationMinutes" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIP_UserLoginLogs">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_UserLoginLogs">
+              <MappingFragment StoreEntitySet="DIP_UserLoginLogs">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
+                <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIP_Users">
+            <EntityTypeMapping TypeName="user132_dbModel.DIP_Users">
+              <MappingFragment StoreEntitySet="DIP_Users">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

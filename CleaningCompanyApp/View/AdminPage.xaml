@@ -1,0 +1,159 @@
+﻿<Page x:Class="CleaningCompanyApp.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="AdminPage"
+      Background="White">
+
+    <Grid Margin="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Администрирование" 
+                   FontSize="26" FontWeight="Light" 
+                   Foreground="#1A6B8A" Margin="0,0,0,20"/>
+
+        <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0">
+
+            <!-- ========== Вкладка Пользователи ========== -->
+            <TabItem Header="Пользователи" Background="Transparent">
+                <Grid Margin="0,20,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="12" Background="#F5FBFF" Height="44">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                                <TextBlock Text="Найти" FontSize="13" Foreground="#8FB8CC" Margin="0,0,12,0"/>
+                                <TextBox x:Name="txtSearch" FontSize="13" 
+                                         VerticalContentAlignment="Center" BorderThickness="0"
+                                         Background="Transparent" Width="250"
+                                         TextChanged="TxtSearch_TextChanged"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" CornerRadius="12" Background="#1A8FBF" Height="44" Width="140" Margin="14,0,0,0">
+                            <Button x:Name="btnAddUser" Content="+ Добавить" 
+                                    Background="Transparent" Foreground="White"
+                                    BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold"
+                                    Click="BtnAddUser_Click"/>
+                        </Border>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="lvUsers">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="14" Background="#F8FDFF" 
+                                            BorderBrush="#DCF0F8" BorderThickness="1"
+                                            Margin="0,0,0,12" Padding="20,16">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding FullName}" FontSize="16" FontWeight="SemiBold" 
+                                                           Foreground="#146B8A" Margin="0,0,0,10"/>
+
+                                                <WrapPanel Margin="0,0,0,4">
+                                                    <TextBlock Text="Логин" FontSize="12" Foreground="#8FB8CC" Width="55"/>
+                                                    <TextBlock Text="{Binding Login}" FontSize="12" Foreground="#3A7A94"/>
+                                                </WrapPanel>
+
+                                                <WrapPanel Margin="0,0,0,4">
+                                                    <TextBlock Text="Роль" FontSize="12" Foreground="#8FB8CC" Width="55"/>
+                                                    <TextBlock Text="{Binding Role}" FontSize="12" Foreground="#3A7A94"/>
+                                                </WrapPanel>
+
+                                                <WrapPanel Margin="0,0,0,4">
+                                                    <TextBlock Text="Статус" FontSize="12" Foreground="#8FB8CC" Width="55"/>
+                                                    <TextBlock Text="{Binding StatusText}" FontSize="12" 
+                                                               Foreground="{Binding StatusColor}" FontWeight="SemiBold"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Border CornerRadius="8" Background="#1A8FBF" Height="34" Width="90" Margin="0,0,12,0">
+                                                    <Button Content="Сброс пароля" 
+                                                            Background="Transparent" Foreground="White"
+                                                            BorderThickness="0" Cursor="Hand" FontSize="11" FontWeight="SemiBold"
+                                                            Click="BtnResetPassword_Click" Tag="{Binding}"/>
+                                                </Border>
+                                                <Border CornerRadius="8" 
+                                                        Background="{Binding StatusButtonColor}" Height="34" Width="100" Margin="0,0,12,0">
+                                                    <Button Content="{Binding StatusButtonText}" 
+                                                            Background="Transparent" Foreground="White"
+                                                            BorderThickness="0" Cursor="Hand" FontSize="11" FontWeight="SemiBold"
+                                                            Click="BtnToggleBlock_Click" Tag="{Binding}"/>
+                                                </Border>
+                                                <Border CornerRadius="8" Background="#D98A7A" Height="34" Width="80">
+                                                    <Button Content="Удалить" 
+                                                            Background="Transparent" Foreground="White"
+                                                            BorderThickness="0" Cursor="Hand" FontSize="11" FontWeight="SemiBold"
+                                                            Click="BtnDeleteUser_Click" Tag="{Binding}"/>
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <TextBlock x:Name="txtEmptyUsers" Grid.Row="1" Text="Нет пользователей" 
+                               FontSize="14" Foreground="#C5E0EC"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Visibility="Collapsed"/>
+                </Grid>
+            </TabItem>
+
+            <!-- ========== Вкладка Логи входа ========== -->
+            <TabItem Header="Логи входа" Background="Transparent">
+                <Grid Margin="0,20,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="12" Background="#F5FBFF" Height="44" Margin="0,0,0,15">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                            <TextBlock Text="Фильтр" FontSize="13" Foreground="#8FB8CC" Margin="0,0,12,0"/>
+                            <TextBox x:Name="txtLogFilter" FontSize="13" 
+                                     VerticalContentAlignment="Center" BorderThickness="0"
+                                     Background="Transparent" Width="200"
+                                     TextChanged="TxtLogFilter_TextChanged"/>
+                        </StackPanel>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                        <DataGrid x:Name="dgLogs" AutoGenerateColumns="False" 
+                                  CanUserAddRows="False" IsReadOnly="True"
+                                  AlternatingRowBackground="#F8FDFF" RowHeight="35"
+                                  BorderThickness="0" FontSize="12">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="150"/>
+                                <DataGridTextColumn Header="Время входа" Binding="{Binding LoginTime}" Width="180"/>
+                                <DataGridTextColumn Header="IP адрес" Binding="{Binding IPAddress}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+
+                    <TextBlock x:Name="txtEmptyLogs" Grid.Row="1" Text="Нет записей" 
+                               FontSize="14" Foreground="#C5E0EC"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Visibility="Collapsed"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>

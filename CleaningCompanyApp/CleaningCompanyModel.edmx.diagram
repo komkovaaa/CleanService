@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3121bcb9bcf74f9d975008f9e1595734" Name="Diagram1">
+        <EntityTypeShape EntityType="user132_dbModel.DIP_CleanerPayments" Width="1.5" PointX="3" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="user132_dbModel.DIP_Cleaners" Width="1.5" PointX="0.75" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="user132_dbModel.DIP_Clients" Width="1.5" PointX="3.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="user132_dbModel.DIP_Orders" Width="1.5" PointX="6" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="user132_dbModel.DIP_OrderServices" Width="1.5" PointX="8.25" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="user132_dbModel.DIP_OrderStatusHistory" Width="1.5" PointX="11.25" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="user132_dbModel.DIP_Roles" Width="1.5" PointX="1.5" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="user132_dbModel.DIP_Services" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="user132_dbModel.DIP_UserLoginLogs" Width="1.5" PointX="6" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="user132_dbModel.DIP_Users" Width="1.5" PointX="3.75" PointY="9" IsExpanded="true" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Clean__Clean__2FBA0BF1" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Clean__Order__30AE302A" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Order__Clean__24485945" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Order__Clien__226010D3" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Order__Manag__2354350C" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Order__Order__2A01329B" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Order__Order__3C1FE2D6" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Order__Servi__2AF556D4" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Order__Chang__3D14070F" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_Users__RoleI__10416098" ManuallyRouted="false" />
+        <AssociationConnector Association="user132_dbModel.FK__DIP_UserL__UserI__3FF073BA" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,96 @@
+﻿<Window x:Class="CleaningCompanyApp.ClientDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Клиент" 
+        Height="620" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="White">
+
+    <Border BorderBrush="#DCF0F8" BorderThickness="1" CornerRadius="14" Background="White" Margin="0">
+        <Grid>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="24">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Заголовок -->
+                    <TextBlock x:Name="lblTitle" Grid.Row="0" Text="Добавление клиента" 
+                               FontSize="20" FontWeight="SemiBold" 
+                               Foreground="#1A6B8A" Margin="0,0,0,20"/>
+
+                    <!-- ФИО -->
+                    <TextBlock Grid.Row="1" Text="ФИО или название" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                    <Border Grid.Row="2" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="40" Margin="0,0,0,16">
+                        <TextBox x:Name="txtFullName" FontSize="13" Padding="14,0" 
+                                 VerticalContentAlignment="Center" BorderThickness="0"
+                                 Background="Transparent"/>
+                    </Border>
+
+                    <!-- Телефон -->
+                    <TextBlock Grid.Row="3" Text="Телефон" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                    <Border Grid.Row="4" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="40" Margin="0,0,0,16">
+                        <TextBox x:Name="txtPhone" FontSize="13" Padding="14,0" 
+                                 VerticalContentAlignment="Center" BorderThickness="0"
+                                 Background="Transparent"/>
+                    </Border>
+
+                    <!-- Email -->
+                    <TextBlock Grid.Row="5" Text="Email (необязательно)" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                    <Border Grid.Row="6" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="40" Margin="0,0,0,16">
+                        <TextBox x:Name="txtEmail" FontSize="13" Padding="14,0" 
+                                 VerticalContentAlignment="Center" BorderThickness="0"
+                                 Background="Transparent"/>
+                    </Border>
+
+                    <!-- Адрес -->
+                    <TextBlock Grid.Row="7" Text="Адрес (необязательно)" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                    <Border Grid.Row="8" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="40" Margin="0,0,0,16">
+                        <TextBox x:Name="txtAddress" FontSize="13" Padding="14,0" 
+                                 VerticalContentAlignment="Center" BorderThickness="0"
+                                 Background="Transparent"/>
+                    </Border>
+
+                    <!-- Примечания -->
+                    <TextBlock Grid.Row="9" Text="Примечания (необязательно)" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                    <Border Grid.Row="10" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="100" Margin="0,0,0,24">
+                        <TextBox x:Name="txtNotes" FontSize="13" Padding="14,10" 
+                                 TextWrapping="Wrap" AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto" BorderThickness="0"
+                                 Background="Transparent"/>
+                    </Border>
+
+                    <!-- Кнопки -->
+                    <StackPanel Grid.Row="11" Orientation="Horizontal" 
+                                HorizontalAlignment="Right" Margin="0,0,0,0">
+                        <Border CornerRadius="10" Background="#1A8FBF" Height="38" Width="100" Margin="0,0,12,0">
+                            <Button x:Name="btnSave" Content="Сохранить" 
+                                    Background="Transparent" Foreground="White"
+                                    BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold"
+                                    Click="BtnSave_Click"/>
+                        </Border>
+                        <Border CornerRadius="10" Background="#E8F0F5" Height="38" Width="100">
+                            <Button x:Name="btnCancel" Content="Отмена" 
+                                    Background="Transparent" Foreground="#8FB8CC"
+                                    BorderThickness="0" Cursor="Hand" FontSize="13"
+                                    Click="BtnCancel_Click"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</Window>

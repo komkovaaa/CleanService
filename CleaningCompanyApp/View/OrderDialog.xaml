@@ -1,0 +1,159 @@
+﻿<Window x:Class="CleaningCompanyApp.OrderDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ" 
+        Height="850" Width="700"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="White">
+
+    <Border BorderBrush="#DCF0F8" BorderThickness="1" CornerRadius="14" Background="White">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Заголовок -->
+                <TextBlock x:Name="lblTitle" Grid.Row="0" Text="Создание заказа" 
+                           FontSize="20" FontWeight="SemiBold" 
+                           Foreground="#1A6B8A" Margin="0,0,0,20"/>
+
+                <!-- Клиент -->
+                <TextBlock Grid.Row="1" Text="Клиент" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                <Grid Grid.Row="2" Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="40">
+                        <ComboBox x:Name="cmbClient" FontSize="13" 
+                                  BorderThickness="0" Background="Transparent"
+                                  DisplayMemberPath="FullName"
+                                  SelectionChanged="CmbClient_SelectionChanged"
+                                  IsEditable="True"/>
+                    </Border>
+
+                    <Button x:Name="btnAddClient" Grid.Column="1" Content="+ Новый клиент" 
+                            Width="110" Height="35" Margin="10,0,0,0"
+                            Background="#1A8FBF" Foreground="White"
+                            BorderThickness="0" Cursor="Hand" FontSize="11"
+                            Click="BtnAddClient_Click"/>
+                </Grid>
+
+                <!-- Адрес -->
+                <TextBlock Grid.Row="3" Text="Адрес выполнения" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                <Border Grid.Row="4" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="40" Margin="0,0,0,15">
+                    <TextBox x:Name="txtAddress" FontSize="13" Padding="14,0" 
+                             VerticalContentAlignment="Center" BorderThickness="0"
+                             Background="Transparent"/>
+                </Border>
+
+                <!-- Дата выполнения -->
+                <TextBlock Grid.Row="5" Text="Дата выполнения" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                <Border Grid.Row="6" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="40" Width="200" Margin="0,0,0,15">
+                    <DatePicker x:Name="dpOrderDate" FontSize="13" 
+                                BorderThickness="0" Background="Transparent"
+                                SelectedDateChanged="DpOrderDate_SelectedDateChanged"/>
+                </Border>
+
+                <!-- Время выполнения -->
+                <TextBlock Grid.Row="7" Text="Время выполнения (ЧЧ:ММ)" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                <Border Grid.Row="8" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="40" Width="150" Margin="0,0,0,15">
+                    <TextBox x:Name="txtOrderTime" FontSize="13" Padding="12,0" 
+                             Text="09:00" MaxLength="5"
+                             VerticalContentAlignment="Center" BorderThickness="0"
+                             Background="Transparent"/>
+                </Border>
+
+                <!-- Услуги -->
+                <TextBlock Grid.Row="9" Text="Услуги" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                <Border Grid.Row="10" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Margin="0,0,0,15">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <ListView x:Name="lvServices" Height="150" Margin="0,0,0,10" SelectionMode="Multiple">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Name}" Tag="{Binding}" 
+                                              Margin="5" IsChecked="{Binding IsSelected}"
+                                              Checked="Service_SelectionChanged"
+                                              Unchecked="Service_SelectionChanged"/>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Border>
+
+                <!-- Итоговая сумма -->
+                <Border Grid.Row="11" Background="#F0F7FC" CornerRadius="8" Padding="10" Margin="0,0,0,15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="Итого: " FontSize="14" Foreground="#1A6B8A" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="txtTotalSum" Grid.Column="1" Text="0" FontSize="18" FontWeight="Bold" Foreground="#1A8FBF"/>
+                        <TextBlock Grid.Column="1" Text=" руб." FontSize="14" Foreground="#8FB8CC" Margin="60,0,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- Клинер -->
+                <TextBlock Grid.Row="12" Text="Клинер (исполнитель)" FontSize="12" Foreground="#8FB8CC" Margin="0,0,0,6"/>
+                <Border Grid.Row="13" BorderBrush="#D0E8F0" BorderThickness="1" CornerRadius="10" Background="#F5FBFF" Height="40" Margin="0,0,0,15">
+                    <ComboBox x:Name="cmbCleaner" FontSize="13" 
+                              BorderThickness="0" Background="Transparent"
+                              SelectionChanged="CmbCleaner_SelectionChanged">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding FullName}"/>
+                                    <TextBlock Text=" (" Foreground="Gray"/>
+                                    <TextBlock Text="{Binding RateType}" Foreground="Gray"/>
+                                    <TextBlock Text=" " Foreground="Gray"/>
+                                    <TextBlock Text="{Binding RateValue}" Foreground="Gray"/>
+                                    <TextBlock Text=")" Foreground="Gray"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </Border>
+                <TextBlock Grid.Row="14" x:Name="txtCleanerBusy" FontSize="10" Foreground="#D98A7A" Margin="10,5,0,5"/>
+
+                <!-- Кнопки -->
+                <StackPanel Grid.Row="15" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Border CornerRadius="10" Background="#1A8FBF" Height="38" Width="100" Margin="0,0,12,0">
+                        <Button x:Name="btnSave" Content="Сохранить" 
+                                Background="Transparent" Foreground="White"
+                                BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold"
+                                Click="BtnSave_Click"/>
+                    </Border>
+                    <Border CornerRadius="10" Background="#E8F0F5" Height="38" Width="100">
+                        <Button x:Name="btnCancel" Content="Отмена" 
+                                Background="Transparent" Foreground="#8FB8CC"
+                                BorderThickness="0" Cursor="Hand" FontSize="13"
+                                Click="BtnCancel_Click"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Border>
+</Window>

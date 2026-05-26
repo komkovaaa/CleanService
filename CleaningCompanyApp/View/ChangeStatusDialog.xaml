@@ -1,0 +1,42 @@
+﻿<Window x:Class="CleaningCompanyApp.ChangeStatusDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Изменение статуса" 
+        Height="230" Width="350"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="White">
+
+    <Border BorderBrush="#DCF0F8" BorderThickness="1" CornerRadius="14" Background="White">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Выберите новый статус" 
+                       FontSize="16" FontWeight="SemiBold" 
+                       Foreground="#1A6B8A" Margin="0,0,0,15"/>
+
+            <ComboBox x:Name="cmbStatus" Grid.Row="1" Height="36" FontSize="13" Margin="0,0,0,20">
+                <ComboBoxItem Content="Новый"/>
+                <ComboBoxItem Content="В работе"/>
+                <ComboBoxItem Content="Выполнен"/>
+                <ComboBoxItem Content="Оплачен"/>
+                <ComboBoxItem Content="Закрыт"/>
+                <ComboBoxItem Content="Отменен"/>
+            </ComboBox>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnSave" Content="Сохранить" Width="80" Height="32" Margin="0,0,10,0"
+                        Background="#1A8FBF" Foreground="White" BorderThickness="0" Cursor="Hand"
+                        Click="BtnSave_Click"/>
+                <Button x:Name="btnCancel" Content="Отмена" Width="80" Height="32"
+                        Background="#E8F0F5" Foreground="#8FB8CC" BorderThickness="0" Cursor="Hand"
+                        Click="BtnCancel_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
